@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Council Vote</title>
+<style>
+:root{--bg:#12110f;--card:#1f1c18;--ink:#f3eee6;--sub:#b8ad9c;--line:#3a342c;--on:#e0a43c;--yes:#5cc98a;--no:#ff8a7a;--abs:#9aa3b2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;
+padding:12px 16px calc(20px + env(safe-area-inset-bottom));touch-action:manipulation}
+main{max-width:640px;margin:0 auto;display:grid;gap:12px}
+h1{font-size:22px;margin:4px 0 0}
+h2{font-size:18px;margin:0}
+p{margin:0}
+.sub{color:var(--sub);font-size:14px}
+#status{font-size:18px;font-weight:700}
+.won{color:var(--yes)}.lost{color:var(--no)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.seats{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.seats li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:15px}
+.seats b{display:block;text-transform:capitalize}
+.seats span.cond{color:var(--sub);font-size:14px}
+.ballot{font-weight:700;font-size:15px;min-width:64px;text-align:right}
+.ballot.yes{color:var(--yes)}.ballot.no{color:var(--no)}.ballot.abstain{color:var(--abs)}
+.clauses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{min-height:56px;font-size:17px;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.clauses button[aria-pressed=true]{background:var(--on);color:#1c1405;border-color:var(--on)}
+#vote{background:#3d5a80;border-color:#3d5a80}
+#result{font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Council Vote</h1>
+<p class="sub">Choose which of the three clauses to switch on, then put the agenda to the council. Each seat's condition is public. An agenda passes with at least three yes-or-no votes and more yes than no. Pass all three councils; each council allows two attempts.</p>
+<p id="status" aria-live="polite"></p>
+<section class="card"><h2 id="council"></h2><ul class="seats" id="seats"></ul></section>
+<div class="clauses" id="clauses"></div>
+<button id="vote" type="button">Put the agenda to the vote</button>
+<p id="result" aria-live="polite"></p>
+<button id="again" type="button">Start a new session</button>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
