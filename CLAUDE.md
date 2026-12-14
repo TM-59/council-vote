@@ -8,7 +8,12 @@
 - Run `make check`; keep results, databases and credentials untracked.
 - One issue and one small pull request per purpose. No generated author signatures.
 - CI runs only lint, typing, import contracts and unit tests on pull requests.
-- No containers, external artwork, external model services or deployment.
+- No containers, external artwork or external model services. The only deployment is the static browser
+  version (`web/`, `make web` → `dist/`), which the owner's private site builds and serves behind an
+  owner-only gate (M4 #4, 2026-12-14); this repository has no deploy script of its own.
+- `web/rules.mjs` mirrors the domain rules in JavaScript. Change a rule in both places in the same pull
+  request and regenerate `web/vectors.json` (`scripts/web_vectors.py`); `tests/test_web_vectors.py` and
+  `node --test web/rules.test.mjs` fail on any drift.
 - Keep `docs/theory` in step with the code: a new rule gets a page section, a figure and a table
   row in the same pull request; `make theory-figs` and `make theory-check` must pass, and the
   README's statement count (9) must match the table.
