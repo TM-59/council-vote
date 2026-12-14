@@ -1,0 +1,395 @@
+[
+ {
+  "name": "Harbour Wardens",
+  "results": {
+   "000": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "yes",
+     "no",
+     "abstain"
+    ],
+    "no": 3,
+    "yes": 1
+   },
+   "001": {
+    "abstain": 2,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "no",
+     "abstain",
+     "abstain"
+    ],
+    "no": 3,
+    "yes": 0
+   },
+   "010": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "yes",
+     "yes",
+     "abstain"
+    ],
+    "no": 2,
+    "yes": 2
+   },
+   "011": {
+    "abstain": 2,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "no",
+     "abstain",
+     "abstain"
+    ],
+    "no": 3,
+    "yes": 0
+   },
+   "100": {
+    "abstain": 0,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "no",
+     "yes",
+     "no",
+     "yes"
+    ],
+    "no": 2,
+    "yes": 3
+   },
+   "101": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "yes",
+     "no",
+     "no",
+     "abstain",
+     "yes"
+    ],
+    "no": 2,
+    "yes": 2
+   },
+   "110": {
+    "abstain": 0,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "no": 0,
+    "yes": 5
+   },
+   "111": {
+    "abstain": 1,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "yes",
+     "no",
+     "abstain",
+     "yes"
+    ],
+    "no": 1,
+    "yes": 3
+   }
+  },
+  "seats": [
+   {
+    "condition": "yes if lamps on",
+    "id": "warden"
+   },
+   {
+    "condition": "yes if lamps on and gate on",
+    "id": "pilot"
+   },
+   {
+    "condition": "yes if bell off",
+    "id": "chandler"
+   },
+   {
+    "condition": "abstains if bell on; otherwise yes if gate on",
+    "id": "ferryman"
+   },
+   {
+    "condition": "abstains if lamps off; otherwise always yes",
+    "id": "clerk"
+   }
+  ]
+ },
+ {
+  "name": "Night Watch",
+  "results": {
+   "000": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "abstain",
+     "yes",
+     "no",
+     "yes"
+    ],
+    "no": 2,
+    "yes": 2
+   },
+   "001": {
+    "abstain": 0,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "no": 1,
+    "yes": 4
+   },
+   "010": {
+    "abstain": 2,
+    "approved": false,
+    "ballots": [
+     "no",
+     "abstain",
+     "no",
+     "abstain",
+     "yes"
+    ],
+    "no": 2,
+    "yes": 1
+   },
+   "011": {
+    "abstain": 0,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "no": 3,
+    "yes": 2
+   },
+   "100": {
+    "abstain": 0,
+    "approved": false,
+    "ballots": [
+     "no",
+     "yes",
+     "yes",
+     "no",
+     "no"
+    ],
+    "no": 3,
+    "yes": 2
+   },
+   "101": {
+    "abstain": 0,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "no": 1,
+    "yes": 4
+   },
+   "110": {
+    "abstain": 2,
+    "approved": false,
+    "ballots": [
+     "no",
+     "yes",
+     "no",
+     "abstain",
+     "abstain"
+    ],
+    "no": 2,
+    "yes": 1
+   },
+   "111": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "yes",
+     "no",
+     "yes",
+     "abstain"
+    ],
+    "no": 2,
+    "yes": 2
+   }
+  },
+  "seats": [
+   {
+    "condition": "yes if bell on and gate off",
+    "id": "captain"
+   },
+   {
+    "condition": "abstains if lamps off and bell off; otherwise yes if lamps on",
+    "id": "lamplighter"
+   },
+   {
+    "condition": "yes if gate off",
+    "id": "gatekeeper"
+   },
+   {
+    "condition": "abstains if gate on and bell off; otherwise yes if bell on",
+    "id": "ringer"
+   },
+   {
+    "condition": "abstains if lamps on and gate on; otherwise yes if lamps off",
+    "id": "recruit"
+   }
+  ]
+ },
+ {
+  "name": "Guild Elders",
+  "results": {
+   "000": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "abstain",
+     "yes",
+     "no"
+    ],
+    "no": 3,
+    "yes": 1
+   },
+   "001": {
+    "abstain": 0,
+    "approved": false,
+    "ballots": [
+     "no",
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "no": 3,
+    "yes": 2
+   },
+   "010": {
+    "abstain": 0,
+    "approved": false,
+    "ballots": [
+     "yes",
+     "no",
+     "no",
+     "no",
+     "no"
+    ],
+    "no": 4,
+    "yes": 1
+   },
+   "011": {
+    "abstain": 1,
+    "approved": true,
+    "ballots": [
+     "yes",
+     "no",
+     "yes",
+     "abstain",
+     "yes"
+    ],
+    "no": 1,
+    "yes": 3
+   },
+   "100": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "yes",
+     "abstain",
+     "no",
+     "no"
+    ],
+    "no": 3,
+    "yes": 1
+   },
+   "101": {
+    "abstain": 1,
+    "approved": false,
+    "ballots": [
+     "no",
+     "abstain",
+     "yes",
+     "no",
+     "no"
+    ],
+    "no": 3,
+    "yes": 1
+   },
+   "110": {
+    "abstain": 0,
+    "approved": false,
+    "ballots": [
+     "no",
+     "yes",
+     "no",
+     "no",
+     "no"
+    ],
+    "no": 4,
+    "yes": 1
+   },
+   "111": {
+    "abstain": 2,
+    "approved": true,
+    "ballots": [
+     "no",
+     "abstain",
+     "yes",
+     "abstain",
+     "yes"
+    ],
+    "no": 1,
+    "yes": 2
+   }
+  },
+  "seats": [
+   {
+    "condition": "yes if gate on and lamps off",
+    "id": "mason"
+   },
+   {
+    "condition": "abstains if lamps on and bell on; otherwise yes if lamps on and bell off",
+    "id": "weaver"
+   },
+   {
+    "condition": "abstains if gate off and bell off; otherwise yes if bell on",
+    "id": "smith"
+   },
+   {
+    "condition": "abstains if gate on and bell on; otherwise yes if lamps off and gate off",
+    "id": "scribe"
+   },
+   {
+    "condition": "yes if gate on and bell on",
+    "id": "elder"
+   }
+  ]
+ }
+]

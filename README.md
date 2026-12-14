@@ -5,7 +5,19 @@ public voting conditions. M2 implements the rules as a pure domain: agendas of
 three clauses, five seats with public conditions, quorum and strict majority,
 three fixed councils and a session of two attempts per council. M3 adds
 framework-independent start/resolve/read use cases and SQLite persistence.
-Browser play is planned for M4; there is no playable screen yet.
+M4 adds a static browser version (no server), below.
+
+## Play in the browser (no server)
+
+`make web` checks the JavaScript rules (`web/rules.mjs`) against the Python domain
+(`web/vectors.json`, written by `PYTHONPATH=src uv run --locked python scripts/web_vectors.py`:
+every seat's ballot for all 8 agendas of the 3 councils) with `node --test`, then copies the page to
+`dist/`. Open `dist/index.html` through any static file server. Switch clauses on or off, put the
+agenda to the vote, read each seat's ballot and the tally, and pass all three councils. The session
+is saved on the device and restored on reload. The owner plays it on a private site behind an
+owner-only gate, which runs `make web` to build it. The Django/SQLite server version stays as it is.
+
+![The browser version on an iPhone-sized screen](docs/images/web-portrait.png)
 
 The rules can be tried from Python without Django:
 
