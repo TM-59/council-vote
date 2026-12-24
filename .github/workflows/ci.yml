@@ -1,7 +1,7 @@
 name: CI
 on:
   pull_request:
-    paths: ['src/**', 'tests/**', 'scripts/**', 'manage.py', 'pyproject.toml', 'uv.lock', 'Makefile', '.python-version', '.github/workflows/ci.yml']
+    paths: ['src/**', 'tests/**', 'scripts/**', 'manage.py', 'pyproject.toml', 'uv.lock', 'Makefile', 'web/**', '.python-version', '.github/workflows/ci.yml']
 permissions:
   contents: read
 concurrency:
@@ -13,6 +13,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: node --test web/rules.test.mjs
+        run: node --test web/rules.test.mjs
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: '3.14'
