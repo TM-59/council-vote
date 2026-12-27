@@ -16,6 +16,8 @@ every seat's ballot for all 8 agendas of the 3 councils) with `node --test`, the
 agenda to the vote, read each seat's ballot and the tally, and pass all three councils. The session
 is saved on the device and restored on reload. The owner plays it on a private site behind an
 owner-only gate, which runs `make web` to build it. The Django/SQLite server version stays as it is.
+"Help" at the top opens the how-to-play page, and the button next to it switches between English and Japanese
+(`web/i18n.mjs`; `web/i18n.test.mjs` compares the page with the rules).
 
 ![The browser version on an iPhone-sized screen](docs/images/web-portrait.png)
 
