@@ -1,12 +1,33 @@
 // Copyright 2026 TM-59
 // The screen of the static browser version: switch clauses, put the agenda to the vote, read each seat.
 // The session is saved on this device as the list of agendas put to the vote, and replayed on reload.
-import { CLAUSES, COUNCILS, condition, createSession, passingAgendas } from './rules.mjs'
+import { HELP, ICONS, WORDS } from './i18n.mjs'
+import { CLAUSES, COUNCILS, createSession, passingAgendas } from './rules.mjs'
 
 const $ = (id) => document.getElementById(id)
 const KEY = 'council-vote.session.v1'
 let session = createSession()
 let agenda = { lamps: false, gate: false, bell: false }
+
+// The language: the last choice, else the browser's. Storage can be blocked, then the choice lasts for this visit.
+const LANG_KEY = 'council-vote-lang'
+let lang = navigator.language.startsWith('ja') ? 'ja' : 'en'
+try {
+  lang = localStorage.getItem(LANG_KEY) ?? lang
+} catch {
+  // Blocked storage: keep the browser's language
+}
+if (!(lang in WORDS)) lang = 'en'
+const setLang = (code) => {
+  lang = code
+  try {
+    localStorage.setItem(LANG_KEY, code)
+  } catch {
+    // Blocked storage: the choice still holds until the page closes
+  }
+  render()
+}
+$('lang').addEventListener('click', () => setLang(lang === 'ja' ? 'en' : 'ja'))
 
 function save() {
   try {
@@ -49,42 +70,54 @@ $('again').addEventListener('click', () => {
 })
 
 function render() {
+  const w = WORDS[lang]
+  document.documentElement.lang = lang
+  $('lang').textContent = w.other
+  for (const id of ['help', 'lead', 'vote', 'again']) $(id).textContent = w[id]
   const s = session.state()
   const last = s.history.at(-1)
   const shown = s.outcome ? last.council : s.council
   const council = COUNCILS[shown]
-  $('council').textContent = `Council ${shown + 1} of ${COUNCILS.length}: ${council.name}`
+  $('council').textContent = w.council(shown + 1, COUNCILS.length, council.name)
   const ballots = last && last.council === shown ? last.ballots : null
   $('seats').innerHTML = ''
   council.seats.forEach((seat, i) => {
     const li = document.createElement('li')
     const who = document.createElement('div')
-    who.innerHTML = `<b>${seat.id}</b><span class="cond">${condition(seat)}</span>`
+    who.innerHTML = `<b>${w.seat(seat.id)}</b><span class="cond">${w.condition(seat)}</span>`
     const b = document.createElement('span')
     b.className = `ballot ${ballots ? ballots[i] : ''}`
-    b.textContent = ballots ? ballots[i] : ''
+    b.textContent = ballots ? w.ballot(ballots[i]) : ''
     li.append(who, b)
     $('seats').append(li)
   })
   clauseButtons.forEach((b) => {
     const c = b.dataset.clause
     b.setAttribute('aria-pressed', String(agenda[c]))
-    b.textContent = `${c} ${agenda[c] ? 'on' : 'off'}`
+    b.textContent = w.clause(c, agenda[c])
     b.disabled = Boolean(s.outcome)
   })
   $('vote').disabled = Boolean(s.outcome)
-  $('result').textContent = last
-    ? `Last vote (${COUNCILS[last.council].name}): ${last.yes} yes, ${last.no} no, ${last.abstain} abstain` +
-      `${last.quorum ? '' : ' (no quorum)'}: ${last.approved ? 'passed' : 'failed'}.`
-    : ''
+  $('result').textContent = last ? w.last(COUNCILS[last.council].name, last) : ''
   $('status').className = s.outcome || ''
   $('status').textContent =
-    s.outcome === 'won'
-      ? 'Every council passed your agendas. You win!'
-      : s.outcome === 'lost'
-        ? `${COUNCILS[last.council].name} rejected two agendas. The session is lost.`
-        : `${s.attemptsLeft} ${s.attemptsLeft === 1 ? 'attempt' : 'attempts'} left at this council`
+    s.outcome === 'won' ? w.won : s.outcome === 'lost' ? w.lost(COUNCILS[last.council].name) : w.attempts(s.attemptsLeft)
 }
+
+// The how-to-play page (help.js, a shared file copied unchanged). Nothing moves by itself in this game, so
+// there is no clock to stop: help.js keeps the keys away from the page while it is open.
+const help = window.TmHelp.mount({
+  text: HELP,
+  icons: ICONS,
+  lang: () => lang,
+  setLang,
+  button: () => $('help'),
+  pause: () => {},
+  place: () => [session.state(), agenda],
+  clock: () => session.state().history.length,
+  play: () => {},
+})
+$('help').addEventListener('click', help.open)
 
 // Hook for the automated touch check (a headless browser taps the screen): the goal is a won session;
 // hint() is the centre of the next button: switch clauses to the first passing agenda, then vote.
