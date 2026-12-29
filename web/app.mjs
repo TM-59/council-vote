@@ -2,12 +2,22 @@
 // The screen of the static browser version: switch clauses, put the agenda to the vote, read each seat.
 // The session is saved on this device as the list of agendas put to the vote, and replayed on reload.
 import { HELP, ICONS, WORDS } from './i18n.mjs'
+import {
+  buttonLabel,
+  hasNew,
+  loadStoredRecords,
+  mountRecords,
+  observeSession,
+  percentOf,
+  saveStoredRecords,
+} from './records.mjs'
 import { CLAUSES, COUNCILS, createSession, passingAgendas } from './rules.mjs'
 
 const $ = (id) => document.getElementById(id)
 const KEY = 'council-vote.session.v1'
 let session = createSession()
 let agenda = { lamps: false, gate: false, bell: false }
+const records = loadStoredRecords()
 
 // The language: the last choice, else the browser's. Storage can be blocked, then the choice lasts for this visit.
 const LANG_KEY = 'council-vote-lang'
@@ -43,6 +53,7 @@ function restore() {
   } catch {
     session = createSession()
   }
+  if (observeSession(records, session.state())) saveStoredRecords(records)
 }
 
 const clauseButtons = CLAUSES.map((c) => {
@@ -59,6 +70,7 @@ const clauseButtons = CLAUSES.map((c) => {
 $('vote').addEventListener('click', () => {
   if (session.state().outcome) return
   session.resolve(agenda)
+  if (observeSession(records, session.state())) saveStoredRecords(records)
   save()
   render()
 })
@@ -72,6 +84,9 @@ $('again').addEventListener('click', () => {
 function render() {
   const w = WORDS[lang]
   document.documentElement.lang = lang
+  document.documentElement.dataset.recordsPct = String(percentOf(records))
+  $('records').textContent = buttonLabel(records, lang)
+  $('records').classList.toggle('has-new', hasNew(records))
   $('lang').textContent = w.other
   for (const id of ['help', 'lead', 'vote', 'again']) $(id).textContent = w[id]
   const s = session.state()
@@ -103,6 +118,16 @@ function render() {
   $('status').textContent =
     s.outcome === 'won' ? w.won : s.outcome === 'lost' ? w.lost(COUNCILS[last.council].name) : w.attempts(s.attemptsLeft)
 }
+
+const recordsModal = mountRecords({
+  getRecords: () => records,
+  getLang: () => lang,
+  onViewed: () => {
+    saveStoredRecords(records)
+    render()
+  },
+})
+$('records').addEventListener('click', () => recordsModal.open())
 
 // The how-to-play page (help.js, a shared file copied unchanged). Nothing moves by itself in this game, so
 // there is no clock to stop: help.js keeps the keys away from the page while it is open.
