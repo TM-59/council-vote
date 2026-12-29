@@ -12,9 +12,10 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;
 padding:12px 16px calc(20px + env(safe-area-inset-bottom));touch-action:manipulation}
 main{max-width:640px;margin:0 auto;display:grid;gap:12px}
-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 56px 6px 0;background:var(--bg)}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 56px 6px 0;background:var(--bg)}
 h1{font-size:20px;margin:0 auto 0 0;white-space:nowrap}
 header button{min-height:46px;min-width:46px;font:700 15px system-ui,-apple-system,sans-serif;padding:0 12px;white-space:nowrap;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#records.has-new{border-color:var(--yes);color:var(--yes)}
 @media (max-width:420px){header{gap:6px}header button{padding:0 9px}h1{font-size:17px;line-height:1.2;white-space:normal}}
 :root{--tmhelp-bg:#12110f;--tmhelp-ink:#f3eee6;--tmhelp-accent:#e0a43c;--tmhelp-line:#3a342c}
 h2{font-size:18px;margin:0}
@@ -38,7 +39,7 @@ button{min-height:56px;font-size:17px;font-weight:700;border-radius:12px;border:
 </head>
 <body>
 <main>
-<header><h1>Council Vote</h1><button id="help" type="button">Help</button><button id="lang" type="button"></button></header>
+<header><h1>Council Vote</h1><button id="records" type="button">Records 0%</button><button id="help" type="button">Help</button><button id="lang" type="button"></button></header>
 <p class="sub" id="lead">Choose which of the three clauses to switch on, then put the agenda to the council. Each seat's condition is public. An agenda passes with at least three yes-or-no votes and more yes than no. Pass all three councils; each council allows two attempts.</p>
 <p id="status" aria-live="polite"></p>
 <section class="card"><h2 id="council"></h2><ul class="seats" id="seats"></ul></section>

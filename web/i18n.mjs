@@ -31,6 +31,7 @@ const conditionJa = (seat) => {
 export const WORDS = {
   en: {
     help: 'Help',
+    records: 'Records',
     other: '日本語',
     lead: "Choose which of the three clauses to switch on, then put the agenda to the council. Each seat's condition is public. An agenda passes with at least three yes-or-no votes and more yes than no. Pass all three councils; each council allows two attempts.",
     vote: 'Put the agenda to the vote',
@@ -48,6 +49,7 @@ export const WORDS = {
   },
   ja: {
     help: '遊び方',
+    records: '記録',
     other: 'English',
     lead: '3 つの条項のどれを入れるかを選び、議案を評議会に出す。席ごとの条件は全部見える。賛成と反対が合わせて 3 票以上あり、賛成の方が多ければ通る。3 つの評議会を全部通せば勝ち。1 つの評議会で試せるのは 2 回。',
     vote: 'この議案で採決する',
@@ -146,3 +148,55 @@ export const ICONS = [
   `${seats(20, [YES, NO, YES, NO, YES])}`,
   `${seats(10, [YES, NO, YES, NO, YES])}<path d="m22 28 6 6 14-14" fill="none" stroke="${YES}" stroke-width="4"/>`,
 ]
+
+/** Text for the Records page (web/records.mjs). Locked hints never contain item titles or descriptions. */
+export const RECORDS_TEXT = {
+  en: {
+    title: 'Records',
+    close: 'Close',
+    newLabel: 'NEW',
+    lockedAria: (hint) => `Locked: ${hint}`,
+    shelves: {
+      councils: 'Councils Passed',
+      outcomes: 'Voting Outcomes',
+      agendas: 'Session Feats',
+    },
+    items: {
+      'council.0': { name: 'Harbour Wardens', desc: 'Passed an agenda at the first council.', hint: 'Win approval at chamber #1' },
+      'council.1': { name: 'Night Watch', desc: 'Passed an agenda at the second council.', hint: 'Win approval at chamber #2' },
+      'council.2': { name: 'Guild Elders', desc: 'Passed an agenda at the third council.', hint: 'Win approval at chamber #3' },
+      'vote.clean_sweep': { name: 'Uncontested Session', desc: 'Passed all three chambers with zero failed votes.', hint: 'Clear every chamber without a single rejection' },
+      'vote.second_try': { name: 'Second Hearing', desc: 'Passed a chamber on the second attempt.', hint: 'Win approval after one failed vote in the same chamber' },
+      'vote.unanimous': { name: 'Unanimous Vote', desc: 'Won all five seats with 5 yes and 0 no.', hint: 'Score 5 yes ballots on a single vote' },
+      'vote.tie_fail': { name: 'Deadlock', desc: 'Reached quorum with equal yes and no votes.', hint: 'Record a 2-to-2 ballot split' },
+      'agenda.strong': { name: 'Decisive Margin', desc: 'Passed an agenda with 4 or more yes votes.', hint: 'Pass a vote with at least 4 seats in favour' },
+      'agenda.abstains': { name: 'Quiet Consent', desc: 'Passed an agenda while at least one seat abstained.', hint: 'Pass a vote that includes an abstention' },
+      'agenda.rejection': { name: 'Voted Down', desc: 'Lost a session after two rejections at one chamber.', hint: 'Have a chamber reject two consecutive agendas' },
+      'agenda.victory': { name: 'Full Mandate', desc: 'Completed an entire three-chamber session.', hint: 'Finish a session with all 3 chambers won' },
+    },
+  },
+  ja: {
+    title: '記録',
+    close: '閉じる',
+    newLabel: '新',
+    lockedAria: (hint) => `まだ: ${hint}`,
+    shelves: {
+      councils: '通過した評議会',
+      outcomes: '採決のかたち',
+      agendas: '会期の節目',
+    },
+    items: {
+      'council.0': { name: '港の評議会', desc: '1 つ目の評議会で議案を通した。', hint: '第 1 の会場で賛成多数を得る' },
+      'council.1': { name: '夜警の評議会', desc: '2 つ目の評議会で議案を通した。', hint: '第 2 の会場で賛成多数を得る' },
+      'council.2': { name: '職人組合の評議会', desc: '3 つ目の評議会で議案を通した。', hint: '第 3 の会場で賛成多数を得る' },
+      'vote.clean_sweep': { name: '全勝通過', desc: '一度も否決されずに 3 つすべて通した。', hint: '失敗 0 回のまま 3 会場を制する' },
+      'vote.second_try': { name: '再採決の突破', desc: '同じ評議会の 2 回目で議案を通した。', hint: '1 回否決された後の 2 回目で通す' },
+      'vote.unanimous': { name: '全会一致', desc: '5 席すべてから賛成票を集めた。', hint: '賛成 5・反対 0 の採決を出す' },
+      'vote.tie_fail': { name: '可否同数', desc: '賛成と反対が同数で否決になった。', hint: '賛成 2・反対 2 の採決を出す' },
+      'agenda.strong': { name: '大差の可決', desc: '賛成 4 票以上で議案を通した。', hint: '4 席以上の賛成で可決を得る' },
+      'agenda.abstains': { name: '棄権を含む可決', desc: '棄権が出た採決で議案を通した。', hint: '棄権 1 票以上の状態で可決を得る' },
+      'agenda.rejection': { name: '否決の記録', desc: '同じ評議会で 2 回連続否決された。', hint: '2 回続けて否決され会期を終える' },
+      'agenda.victory': { name: '完全可決', desc: '3 つの評議会をすべて通して勝利した。', hint: '全 3 会場を突破して勝利する' },
+    },
+  },
+}
